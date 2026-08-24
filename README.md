@@ -25,12 +25,26 @@
 - Astroによる静的サイト
 - Markdown / MDXによる記事管理
 - Astro Content Collectionsによるメタデータ検証
-- TypeScriptによる小さな操作デモ
+- TypeScriptとBase UIによる小さな操作デモ
 - GitHub ActionsからGitHub Pagesへ公開
 - 投稿受付はGitHub Issue Forms、編集はPull Request
 - 日本語・英語から開始し、言語別レビュアーとともに拡張
 
 技術選定の理由と代替案は[技術選定](docs/02-technical-options.md)に記録しています。
+
+## 開発環境
+
+- Node.js 24.19.0
+- pnpm 10.28.2
+
+```sh
+nvm use
+corepack enable pnpm
+pnpm install
+pnpm dev
+```
+
+コミット前の一括検証は `pnpm verify`、ChromiumによるE2Eとアクセシビリティ検査は `pnpm test:e2e` で実行します。
 
 ## 最初に作る3ページ
 
@@ -41,4 +55,3 @@
 ## リポジトリ名について
 
 `ui-is-not-universal` は説明力を優先した仮名です。公開前に、ドメイン取得可能性、検索性、他プロジェクトとの衝突、否定的に聞こえすぎないかを確認します。
-

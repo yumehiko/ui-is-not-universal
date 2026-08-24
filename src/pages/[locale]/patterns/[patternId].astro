@@ -1,0 +1,141 @@
+---
+import { render } from 'astro:content';
+
+import PatternIntro from '@/components/pattern/PatternIntro.astro';
+import type { Locale } from '@/i18n/config';
+import { patternPath } from '@/i18n/paths';
+import { ui } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { getAllLocalizedPatterns, type LocalizedPattern } from '@/lib/patterns';
+
+export async function getStaticPaths() {
+  const entries = await getAllLocalizedPatterns();
+
+  return entries.map((entry) => ({
+    params: {
+      locale: entry.translation.data.locale,
+      patternId: entry.pattern.id,
+    },
+    props: entry,
+  }));
+}
+
+const { pattern, translation, availableTranslations } =
+  Astro.props as LocalizedPattern;
+const locale = translation.data.locale as Locale;
+const strings = ui[locale];
+const { Content } = await render(translation);
+const languageLinks = availableTranslations.map((entry) => ({
+  locale: entry.data.locale as Locale,
+  href: patternPath(entry.data.locale as Locale, pattern.id),
+}));
+const updatedAt = pattern.data.updatedAt.toLocaleDateString(locale);
+---
+
+<SiteLayout
+  locale={locale}
+  title={translation.data.title}
+  description={translation.data.summary}
+  noindex={pattern.data.status === 'draft'}
+  languageLinks={languageLinks}
+>
+  <article class="container pattern-page">
+    {
+      pattern.data.status === 'draft' && (
+        <aside class="draft-banner" aria-label={strings.draft}>
+          <strong>{strings.draft}</strong>
+          <span>{strings.draftNotice}</span>
+        </aside>
+      )
+    }
+
+    <header class="pattern-header prose">
+      <p class="eyebrow">Pattern · {pattern.id}</p>
+      <h1>{translation.data.title}</h1>
+      <p class="summary">{translation.data.summary}</p>
+    </header>
+
+    <PatternIntro locale={locale} {...translation.data.intro} />
+
+    <dl class="metadata surface">
+      <div>
+        <dt>{strings.categories}</dt>
+        <dd>{pattern.data.categories.join(', ')}</dd>
+      </div>
+      <div>
+        <dt>{strings.updatedAt}</dt>
+        <dd>{updatedAt}</dd>
+      </div>
+      <div>
+        <dt>{strings.reviews}</dt>
+        <dd>{pattern.data.reviews.length}</dd>
+      </div>
+    </dl>
+
+    <div class="prose article-body">
+      <Content />
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .pattern-page {
+    padding-block: var(--space-6);
+  }
+
+  .draft-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-block-end: var(--space-6);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid #d5ae28;
+    border-radius: var(--radius-small);
+    background: var(--color-warning-surface);
+    color: var(--color-warning-text);
+  }
+
+  .pattern-header h1 {
+    margin-block: var(--space-3);
+    font-size: clamp(2rem, 6vw, 4rem);
+  }
+
+  .summary {
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+  }
+
+  .metadata {
+    max-inline-size: var(--prose-measure);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-block: var(--space-6);
+    padding: var(--space-4);
+  }
+
+  .metadata div {
+    min-inline-size: 0;
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-small-size);
+  }
+
+  dd {
+    margin-inline: 0;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+  }
+
+  .article-body {
+    margin-block-start: var(--space-7);
+  }
+
+  @media (max-width: 42rem) {
+    .metadata {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

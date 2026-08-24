@@ -1,0 +1,39 @@
+---
+import { locales, type Locale } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const strings = ui[locale];
+const copy =
+  locale === 'ja'
+    ? {
+        heading: '参加する',
+        lead: '現在は公開前の基盤構築中で、投稿受付をまだ開始していません。',
+        body: '公開後は、再発する問題の提案、最小再現、一次資料、当該言語のレビュー、翻訳などをGitHubで受け付ける予定です。',
+      }
+    : {
+        heading: 'Contribute',
+        lead: 'The project is still building its foundation and is not accepting public submissions yet.',
+        body: 'After launch, we plan to accept reusable problem reports, minimal reproductions, primary sources, locale reviews, and translations through GitHub.',
+      };
+---
+
+<SiteLayout locale={locale} title={strings.contribute}>
+  <article class="container page prose">
+    <p class="eyebrow">{strings.siteName}</p>
+    <h1>{copy.heading}</h1>
+    <p><strong>{copy.lead}</strong></p>
+    <p>{copy.body}</p>
+  </article>
+</SiteLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7);
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import { locales, type Locale } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const strings = ui[locale];
+const copy =
+  locale === 'ja'
+    ? {
+        heading: 'このプロジェクトについて',
+        paragraphs: [
+          '多言語対応は、翻訳ファイルを用意するだけでは完了しません。入力方法、フォント、文字方向、レイアウト、地域慣習まで含めて、初めて利用者の体験になります。',
+          'このサイトは、元言語の開発者から見えにくい問題を、共有・再現・改善できるPatternとして記録します。初期は日本語に関係する問題から始めます。',
+        ],
+      }
+    : {
+        heading: 'About this project',
+        paragraphs: [
+          'Localization does not end when translation files are complete. Input methods, fonts, text direction, layout, and regional conventions all shape the user experience.',
+          'This site records problems that are difficult to see from a product’s source language as patterns that people can share, reproduce, and improve. The initial collection focuses on Japanese experiences.',
+        ],
+      };
+---
+
+<SiteLayout locale={locale} title={strings.about}>
+  <article class="container page prose">
+    <p class="eyebrow">{strings.siteName}</p>
+    <h1>{copy.heading}</h1>
+    {copy.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</SiteLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7);
+  }
+</style>

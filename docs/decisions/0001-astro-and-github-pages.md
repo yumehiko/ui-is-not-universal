@@ -1,6 +1,6 @@
 # ADR-0001：AstroとGitHub Pagesを初期基盤にする
 
-- 状態：提案
+- 状態：採用
 - 日付：2026-08-24
 
 ## Context
@@ -32,4 +32,3 @@ Astroで静的サイトを生成し、GitHub ActionsからGitHub Pagesへデプ�
 - Docusaurus：文書機能は豊富だが、独自デモとコンテンツモデルには重い。
 - Next.js：将来サーバー機能が必要になれば再検討する。
 - Eleventy：静的記事には適するが、型付きデータとデモ統合の自作範囲が増える。
-

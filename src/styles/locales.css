@@ -1,0 +1,11 @@
+html:lang(ja) {
+  --font-body:
+    'Hiragino Sans', 'Yu Gothic', 'YuGothic', 'Noto Sans JP', sans-serif;
+  --text-body-leading: 1.85;
+  --prose-measure: 42rem;
+}
+
+html:lang(en) {
+  --text-body-leading: 1.65;
+  --prose-measure: 46rem;
+}

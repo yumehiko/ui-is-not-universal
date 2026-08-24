@@ -22,6 +22,9 @@
 - [Astro: Deploy your Astro Site to GitHub Pages](https://docs.astro.build/en/guides/deploy/github/)
 - [Astro: Content collections](https://docs.astro.build/en/guides/content-collections/)
 - [Astro: Islands architecture](https://docs.astro.build/en/concepts/islands/)
+- [Base UI: About](https://base-ui.com/react/overview/about)
+- [Base UI: Accessibility](https://base-ui.com/react/overview/accessibility)
+- [Base UI: Styling](https://base-ui.com/react/handbook/styling)
+- [Base UI: Direction Provider](https://base-ui.com/react/utils/direction-provider)
 - [GitHub Docs: Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 - [GitHub Docs: Configuring a publishing source for GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-

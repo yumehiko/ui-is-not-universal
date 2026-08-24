@@ -1,0 +1,67 @@
+---
+import { localePath } from '@/i18n/paths';
+import '@/styles/tokens.css';
+import '@/styles/locales.css';
+import '@/styles/global.css';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="UI Is Not Universal — Choose a language / 表示言語を選択してください。"
+    />
+    <title>UI Is Not Universal</title>
+  </head>
+  <body>
+    <main class="language-gateway container">
+      <p class="eyebrow">UI Is Not Universal</p>
+      <h1>表示言語を選択してください</h1>
+      <p lang="en">Choose a language</p>
+      <nav aria-label="利用できる言語 / Available languages">
+        <a class="surface" href={localePath('ja')} lang="ja">日本語</a>
+        <a class="surface" href={localePath('en')} lang="en">English</a>
+      </nav>
+    </main>
+  </body>
+</html>
+
+<style>
+  .language-gateway {
+    min-block-size: 100vh;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    padding-block: var(--space-7);
+  }
+
+  h1 {
+    margin-block: var(--space-2) 0;
+  }
+
+  p[lang='en'] {
+    margin-block: var(--space-2) var(--space-6);
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  nav a {
+    min-block-size: var(--control-min-block-size);
+    min-inline-size: 8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-5);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

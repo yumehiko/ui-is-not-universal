@@ -1,0 +1,63 @@
+---
+interface Props {
+  whyThisPage: string;
+  problem: string;
+  cause: string;
+  recommendedOutcome: string;
+  locale: 'ja' | 'en';
+}
+
+const { whyThisPage, problem, cause, recommendedOutcome, locale } = Astro.props;
+const labels =
+  locale === 'ja'
+    ? ['このページについて', '何が問題か', 'なぜ起きるか', '望ましい状態']
+    : [
+        'Why this page',
+        'What is wrong',
+        'Why it happens',
+        'Recommended outcome',
+      ];
+const items = [whyThisPage, problem, cause, recommendedOutcome];
+---
+
+<section
+  class="intro-grid"
+  aria-label={locale === 'ja' ? '問題の要約' : 'Problem summary'}
+>
+  {
+    items.map((item, index) => (
+      <section class="surface intro-item">
+        <h2>{labels[index]}</h2>
+        <p>{item}</p>
+      </section>
+    ))
+  }
+</section>
+
+<style>
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-block: var(--space-7);
+  }
+
+  .intro-item {
+    padding: var(--space-5);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  p {
+    margin-block: var(--space-3) 0;
+  }
+
+  @media (max-width: 42rem) {
+    .intro-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

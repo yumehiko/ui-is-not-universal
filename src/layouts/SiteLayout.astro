@@ -1,0 +1,166 @@
+---
+import type { Locale } from '@/i18n/config';
+import { directionForLocale, locales } from '@/i18n/config';
+import { localePath } from '@/i18n/paths';
+import { ui } from '@/i18n/ui';
+import '@/styles/tokens.css';
+import '@/styles/locales.css';
+import '@/styles/global.css';
+
+interface LanguageLink {
+  locale: Locale;
+  href: string;
+}
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  languageLinks?: LanguageLink[];
+}
+
+const {
+  locale,
+  title,
+  description = ui[locale].siteDescription,
+  noindex = false,
+  languageLinks = locales.map((targetLocale) => ({
+    locale: targetLocale,
+    href: localePath(targetLocale),
+  })),
+} = Astro.props;
+const strings = ui[locale];
+const documentTitle = title
+  ? `${title} — ${strings.siteName}`
+  : strings.siteName;
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site)
+  : undefined;
+---
+
+<!doctype html>
+<html lang={locale} dir={directionForLocale(locale)}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      languageLinks.map((link) => (
+        <link rel="alternate" hreflang={link.locale} href={link.href} />
+      ))
+    }
+    <title>{documentTitle}</title>
+  </head>
+  <body>
+    <div class="site-root">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="site-name" href={localePath(locale)}>{strings.siteName}</a>
+          <nav
+            aria-label={locale === 'ja'
+              ? '主要ナビゲーション'
+              : 'Primary navigation'}
+          >
+            <a href={localePath(locale, 'patterns')}>{strings.patterns}</a>
+            <a href={localePath(locale, 'about')}>{strings.about}</a>
+            <a href={localePath(locale, 'contribute')}>{strings.contribute}</a>
+          </nav>
+          <nav class="languages" aria-label={strings.availableLanguages}>
+            {
+              languageLinks.map((link) => (
+                <a
+                  href={link.href}
+                  lang={link.locale}
+                  aria-current={link.locale === locale ? 'page' : undefined}
+                >
+                  {link.locale === 'ja' ? '日本語' : 'English'}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+      </header>
+      <main id="main-content">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <div class="container">
+          <p>{strings.siteName} — {strings.siteDescription}</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .site-root {
+    isolation: isolate;
+    min-block-size: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .site-header {
+    border-block-end: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    padding-block: var(--space-4);
+  }
+
+  .site-name {
+    color: var(--color-text);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  nav a {
+    min-block-size: var(--control-min-block-size);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .languages {
+    margin-inline-start: auto;
+  }
+
+  .languages [aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-footer {
+    margin-block-start: var(--space-8);
+    padding-block: var(--space-6);
+    border-block-start: var(--border-width) solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-small-size);
+  }
+
+  @media (max-width: 42rem) {
+    .header-inner {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .languages {
+      margin-inline-start: 0;
+    }
+  }
+</style>

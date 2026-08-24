@@ -1,0 +1,90 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { locales, type Locale } from '@/i18n/config';
+import { patternPath } from '@/i18n/paths';
+import { ui } from '@/i18n/ui';
+import { getLocalizedPatterns } from '@/lib/patterns';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const strings = ui[locale];
+const patterns = await getLocalizedPatterns(locale);
+---
+
+<SiteLayout locale={locale} title={strings.patterns}>
+  <div class="container page">
+    <header class="page-header prose">
+      <p class="eyebrow">{strings.siteName}</p>
+      <h1>{strings.patterns}</h1>
+      <p>{strings.siteDescription}</p>
+    </header>
+
+    {
+      patterns.length === 0 ? (
+        <p>{strings.noPatterns}</p>
+      ) : (
+        <ul class="pattern-list">
+          {patterns.map(({ pattern, translation }) => (
+            <li class="surface">
+              <div class="status-row">
+                {pattern.data.status === 'draft' && (
+                  <span>{strings.draft}</span>
+                )}
+                <span>{pattern.data.categories.join(' · ')}</span>
+              </div>
+              <h2>
+                <a href={patternPath(locale, pattern.id)}>
+                  {translation.data.title}
+                </a>
+              </h2>
+              <p>{translation.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</SiteLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7);
+  }
+
+  .page-header {
+    margin-block-end: var(--space-7);
+  }
+
+  .pattern-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pattern-list li {
+    padding: var(--space-5);
+  }
+
+  .pattern-list h2 {
+    margin-block: var(--space-2);
+  }
+
+  .pattern-list p {
+    max-inline-size: var(--prose-measure);
+    margin-block: 0;
+    color: var(--color-text-muted);
+  }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-small-size);
+  }
+</style>
