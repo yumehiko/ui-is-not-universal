@@ -46,6 +46,14 @@ pnpm dev
 
 コミット前の一括検証は `pnpm verify`、ChromiumによるE2Eとアクセシビリティ検査は `pnpm test:e2e` で実行します。
 
+## ライセンス
+
+- コードと記事中のコード例：[MIT License](LICENSE-CODE)
+- 文章とオリジナル図版：[Creative Commons Attribution 4.0 International](LICENSE-CONTENT)
+- 第三者素材：上記ライセンスの対象外。個別の権利表示に従う
+
+詳しい適用範囲は[ライセンス方針](LICENSE.md)を参照してください。
+
 ## 最初に作る3ページ
 
 1. **Enter is not always Submit** — IMEの変換確定を送信として扱う問題
