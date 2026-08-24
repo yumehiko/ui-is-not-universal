@@ -1,22 +1,24 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('language gateway does not redirect automatically', async ({ page }) => {
-  await page.goto('/');
+const basePath = '/ui-is-not-universal';
 
-  await expect(page).toHaveURL('/');
+test('language gateway does not redirect automatically', async ({ page }) => {
+  await page.goto(`${basePath}/`);
+
+  await expect(page).toHaveURL(`${basePath}/`);
   await expect(page.getByRole('link', { name: '日本語' })).toHaveAttribute(
     'href',
-    '/ja/',
+    `${basePath}/ja/`,
   );
   await expect(page.getByRole('link', { name: 'English' })).toHaveAttribute(
     'href',
-    '/en/',
+    `${basePath}/en/`,
   );
 });
 
 test('draft pattern has localized metadata and noindex', async ({ page }) => {
-  await page.goto('/ja/patterns/enter-is-not-always-submit/');
+  await page.goto(`${basePath}/ja/patterns/enter-is-not-always-submit/`);
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -31,7 +33,7 @@ test('draft pattern has localized metadata and noindex', async ({ page }) => {
 test('core pages have no automatically detectable accessibility violations', async ({
   page,
 }) => {
-  await page.goto('/ja/patterns/enter-is-not-always-submit/');
+  await page.goto(`${basePath}/ja/patterns/enter-is-not-always-submit/`);
 
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);

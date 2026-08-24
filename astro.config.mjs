@@ -3,6 +3,8 @@ import react from '@astrojs/react';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
+  site: 'https://yumehiko.github.io',
+  base: '/ui-is-not-universal',
   output: 'static',
   trailingSlash: 'always',
   integrations: [mdx(), react()],

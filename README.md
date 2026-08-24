@@ -8,7 +8,13 @@
 
 ## 現在地
 
-現在は実装前の設計段階です。このディレクトリには、公開リポジトリを作る前提で初期方針をまとめています。
+現在は初期基盤の実装段階です。このリポジトリには、設計文書、サイトの骨格、検証用の草稿Patternを収録しています。
+
+実装確認用のサイトをGitHub Pagesで公開しています。
+
+- <https://yumehiko.github.io/ui-is-not-universal/>
+
+現在掲載しているPatternは草稿であり、正式な初回コンテンツリリースではありません。
 
 - [プロジェクト概要](docs/00-project-brief.md)
 - [情報設計とコンテンツモデル](docs/01-information-architecture.md)
